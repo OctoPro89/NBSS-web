@@ -115,14 +115,11 @@ async function downloadAll() {
             playBtn.style.display = 'none';
             openInNewTabBtn.style.display = 'none';
             for (let i = 0; i < currentItem.episodes.length; ++i) {
-                console.log('loop')
                 const ep = currentItem.episodes[i];
                 const e = document.createElement('a');
                 e.hidden = true;
 
                 const val = await request_dl_link(currentItem.id, ep.id, true);
-                console.log("got dl link")
-                console.log(val);
 
                 if (val.success) {
                     // e.href = val.data;
@@ -150,7 +147,6 @@ async function downloadAll() {
         }
     }
     catch (ex) {
-        console.log("frick");
-        console.log(ex);
+        alert(`Download all failed: ${ex}`);
     }
 }
