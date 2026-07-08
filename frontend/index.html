@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBSS</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <aside>
+        <h2>Library</h2>
+        <p class="active" onclick="setFilter('all')">All Movies</p>
+        <p onclick="setFilter('watchlist')">Watchlist (<span id="watchlistCount">0</span>)</p>
+        <p onclick="clearWatchlist()" style="margin-top: auto; color: #ef4444; font-size: 0.8rem;">× Clear Watchlist</p>
+    </aside>
+
+    <main>
+        <header>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <input type="text" id="searchInput" placeholder="Search your collection...">
+                <!-- New Sort Dropdown -->
+                <select id="sortSelect" onchange="renderCards()"
+                    style="background: var(--card-bg); color: white; border: 1px solid rgba(255, 255, 255, 0.1); padding: 0.8rem; border-radius: 12px; outline: none; cursor: pointer;">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="az">A-Z</option>
+                </select>
+                <button class="nav-button" onclick="addTorrent()" id="addTorrentBtn">Add Torrent</button>
+                <button class="nav-button" onclick="" id="fetchListBtn">Fetch list</button>
+                <button class="nav-button" onclick="openSettingsModal()" id="settingsBtn">Settings</button>
+                <div id="statusText" style="font-weight: bold;">Fetching mylist...</div>
+            </div>
+            <!-- <div class="user-profile">Account</div> -->
+        </header>
+        <div class="grid" id="mediaGrid"></div>
+    </main>
+
+    <div class="modal-overlay" id="torrentModal">
+        <div class="modal-content torrent-modal">
+            <h2>Add New Torrent</h2>
+            <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.5rem;">Enter details to start the download</p>
+
+            <div class="input-group">
+                <label>Magnet Link</label>
+                <textarea id="magnetInput" placeholder="magnet:?xt=urn:btih:..."></textarea>
+            </div>
+
+            <div class="input-group">
+                <label>Seeding (0 = auto, 1 = seed, 2 = don't seed)</label>
+                <input type="number" id="seedInput" value="1" step="1" min="0" max="2">
+            </div>
+
+            <div class="modal-actions">
+                <button class="nav-button cancel" onclick="closeTorrentModal()">Cancel</button>
+                <button class="nav-button confirm" onclick="submitTorrent()">Add to Library</button>
+            </div>
+            <button class="close-btn" onclick="closeTorrentModal()">&times;</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-content">
+            <h2>Settings</h2>
+            <div class="input-group">
+                <label>TorBox API Key</label>
+                <textarea id="apiKeyInput" onchange="setAPIKey()" placeholder="Paste API key..."></textarea>
+            </div>
+
+            <button class="ui-button" onclick="localStorage.setItem('posterCache', null); alert('Cleared poster cache successfully')">Clear Poster Cache</button>
+
+            <div class="modal-actions">
+                <button class="nav-button confirm" onclick="closeSettingsModal()">Confirm</button>
+            </div>
+            <button class="close-btn" onclick="closeSettingsModal()">&times;</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <div id="detailsView">
+                <img id="modalImg" src="" style="width: 150px; border-radius: 12px; margin-bottom: 1rem;">
+                <h2 id="modalTitle"></h2>
+                <p id="modalYear" style="color: #94a3b8;"></p>
+                <p id="modalDesc">Media description goes here...</p>
+
+                <div id="episodeList"
+                    style="margin-top: 1.5rem; text-align: left; max-height: 200px; overflow-y: auto;"></div>
+
+                <button onclick="downloadAll()"
+                    style="background: var(--accent); border: none; padding: 0.8rem 2rem; border-radius: 8px; font-weight: bold; margin-top: 1rem; cursor: pointer;">
+                    Download All
+                </button>
+
+                <div style="display: grid">
+                    <button id="playBtn"
+                        style="background: var(--accent); border: none; padding: 0.8rem 2rem; border-radius: 8px; font-weight: bold; margin-top: 1rem; cursor: pointer;">
+                        Play Now
+                    </button>
+                    <button id="openInNewTabBtn"
+                        style="background: var(--accent); border: none; padding: 0.8rem 2rem; border-radius: 8px; font-weight: bold; margin-top: 1rem; cursor: pointer;">
+                        Open in new tab ↗
+                    </button>
+                </div>
+            </div>
+
+            <div id="playerView" style="display: none; width: 100%;">
+                <button onclick="showDetails()"
+                    style="background: none; border: none; color: #94a3b8; cursor: pointer; margin-bottom: 10px;">← Back
+                    to Info</button>
+                <div class="video-wrapper" style="position: relative; padding-bottom: 56.25%; height: 0;">
+                    <iframe id="videoPlayer" src=""
+                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 8px;"
+                        frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <button class="close-btn" id="closeModal">&times;</button>
+            <img id="modalImg" src="" style="width: 150px; border-radius: 12px; margin-bottom: 1rem;">
+            <h2 id="modalTitle" style="text-overflow: ellipsis;"></h2>
+            <p id="modalYear" style="color: #94a3b8;"></p>
+        </div>
+    </div>
+    
+    <script src="js/tmdb.js"></script>
+    <script src="js/torbox.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

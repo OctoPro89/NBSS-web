@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Custom Player</title>
+    <style>
+        body { margin: 0; background: #000; display: flex; align-items: center; justify-content: center; height: 100vh; }
+        iframe, video { width: 90vw; height: 90vh; border-radius: 12px; border: none; }
+    </style>
+</head>
+<body>
+    <div id="playerContainer"></div>
+
+    <script>
+        // Get the URL from the browser's address bar (?url=...)
+        const params = new URLSearchParams(window.location.search);
+        const videoUrl = params.get('url');
+
+        if (videoUrl) {
+            const container = document.getElementById('playerContainer');
+            // If it's a YouTube/Embed link, use iframe; otherwise use <video>
+            if (videoUrl.includes('embed') || videoUrl.includes('youtube')) {
+                container.innerHTML = `<iframe src="${videoUrl}" allowfullscreen></iframe>`;
+            } else {
+                container.innerHTML = `<video src="${videoUrl}" controls autoplay></video>`;
+            }
+        } else {
+            document.body.innerHTML = "<h1 style='color:white'>No video found</h1>";
+        }
+    </script>
+</body>
+</html>
